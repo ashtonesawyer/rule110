@@ -48,7 +48,11 @@ fn to_bool(s: &str) -> [bool; 8] {
 
 fn main() {
 	let start = "*.*..*..";
-	let bstart = to_bool(start);
-	let next = build_next(bstart);
-	print_row(next);
+	println!("{}", start);
+	let mut curr = to_bool(start);
+	for _ in 0..9 {
+		let next = build_next(curr);
+		print_row(next);
+		curr = next;
+	}
 }

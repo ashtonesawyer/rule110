@@ -1,5 +1,13 @@
 fn print_row(bits: [bool; 8]) {
-	todo!()	
+	let mut s: String = "".to_string();
+	for bit in bits {
+		if bit {
+			s.push('*');
+		} else {
+			s.push('.');
+		}
+	}
+	println!("{}", s);
 }
 
 fn rule110(bits: [bool; 3]) -> bool {

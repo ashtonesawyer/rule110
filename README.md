@@ -36,3 +36,26 @@ row2 = ***.**.*
 
 ### Use
 Run this program using `cargo build --release` and `cargo run --release`. 
+
+## Dev Notes
+This is what I originally had for handing the wrap around:
+```rust
+for i in 0..8 {
+	let mut j = i - 1;
+	let mut k = i + 1;
+
+	if j < 0 {
+		j += 8;
+	}
+	if k > 7 {
+		k -= 7;
+	}
+
+	...
+}
+```
+This didn't work because indexing is done with `usize` types, so `j` cannot
+be less than 0. When running the code, it paniced because of overflow. I could
+have used the `as` keyword to try and cast it, but then I would have had to
+cast it back in order to use it in my `rule110()` function. The cleaner 
+solution was to just use if/else to initialize `j` and `k`. 

@@ -18,15 +18,8 @@ fn rule110(bits: [bool; 3]) -> bool {
 fn build_next(curr: [bool; 8]) -> [bool; 8] {
 	let mut next: [bool; 8] = [false; 8];
 	for i in 0..8 {
-		let mut j = i - 1;
-		let mut k = i + 1;
-
-		if j < 0 {
-			j += 8;
-		}
-		if k > 7 {
-			k -= 7;
-		}
+		let j = if i == 0 { 7 } else { i-1 };
+		let k = if i == 7 { 0 } else { i+1 };
 
 		next[i] = rule110([curr[j], curr[i], curr[k]]);
 	}

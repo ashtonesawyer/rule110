@@ -58,7 +58,7 @@ fn build_next(curr: [bool; 8]) -> [bool; 8] {
 /// That means:
 /// - length == 8
 /// - Only preset characters are `*` and `.`
-fn to_bool(s: &str) -> [bool; 8] {
+fn to_bool(s: String) -> [bool; 8] {
     let mut bools: [bool; 8] = [false; 8];
     let mut i = 0;
     for c in s.chars() {
@@ -71,7 +71,11 @@ fn to_bool(s: &str) -> [bool; 8] {
 }
 
 fn main() {
-    let start = "*.*..*..";
+	let arg = std::env::args().nth(1);
+	let start = match(arg) {
+		None => "*.*..*..".to_string(),
+		Some(arg) => arg,
+	};
     println!("{}", start);
     let mut curr = to_bool(start);
     for _ in 0..9 {

@@ -72,7 +72,7 @@ fn to_bool(s: String) -> [bool; 8] {
 
 fn main() {
 	let arg = std::env::args().nth(1);
-	let start = match(arg) {
+	let start = match arg {
 		None => "*.*..*..".to_string(),
 		Some(arg) => arg,
 	};

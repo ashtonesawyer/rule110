@@ -53,7 +53,11 @@ fn build_next(curr: [bool; 8]) -> [bool; 8] {
     next
 }
 
-/// Convert a string of `*`s and `.` to a boolean array
+/// Convert a string of `*`s and `.`s to a boolean array
+/// This function assumes that the provided string is valid input
+/// That means:
+/// - length == 8
+/// - Only preset characters are `*` and `.`
 fn to_bool(s: &str) -> [bool; 8] {
     let mut bools: [bool; 8] = [false; 8];
     let mut i = 0;

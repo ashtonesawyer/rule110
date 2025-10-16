@@ -74,7 +74,7 @@ fn main() {
 	let arg = std::env::args().nth(1);
 	let start = match arg {
 		None => "*.*..*..".to_string(),
-		Some(arg) => arg,
+		Some(arg) => if arg.len() == 8 { arg } else { panic!("Agument must be 8 characters long") },
 	};
     println!("{}", start);
     let mut curr = to_bool(start);

@@ -56,6 +56,12 @@ command line argument. For example:
 ```
 
 ## Dev Notes
+This program came together much faster than I expected. Unless I sorely 
+misunderstand how Rule 110 is supposed to work, I was able to get the basic
+version up and running in a little over an hour. Below are the few sticking
+points I came up against.
+
+### Rule 110 Wrap Around
 This is what I originally had for handing the wrap around:
 ```rust
 for i in 0..8 {
@@ -78,7 +84,24 @@ have used the `as` keyword to try and cast it, but then I would have had to
 cast it back in order to use it in my `rule110()` function. The cleaner 
 solution was to just use if/else to initialize `j` and `k`. 
 
+### Input Character Validation
 Getting the right function to check that there were only valid characters in a
 command line supplied starting string was a little annoying. Google eventually
 helped me find the `any()` function, and then it was just a matter of getting
 the boolean logic correct. 
+
+Originally, I wanted a variable called `valid` that would be false if there was
+an invalid character in the string. In order to get that to work, though, I 
+needed the following:
+```rust
+let valid = !start.chars().any(|c| c != '*' && c != '.');
+if !valid { 
+	panic!()
+}
+```
+
+I couldn't do `let valid = start.chars().any(|c| c == '*' || c == '.');` 
+because `any()` returns if *any* of the characters meet the requirement, which
+means that as long as there was a single * or . in the entire string, it would 
+be true. To lessen the ammount of nots, and thereby hopefully make it more
+readable, I changed the name of the variable to `invalid`. 

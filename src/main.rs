@@ -2,8 +2,10 @@
 
 #[test]
 fn to_array() {
-    assert!([true, false, true, false, false, true, false, false] == to_bool("*.*..*.."));
-    assert!([false, true, false, true, true, false, true, true] == to_bool(".*.**.**"));
+    assert!(
+        [true, false, true, false, false, true, false, false] == to_bool("*.*..*..".to_string())
+    );
+    assert!([false, true, false, true, true, false, true, true] == to_bool(".*.**.**".to_string()));
 }
 
 #[test]
@@ -61,12 +63,10 @@ fn build_next(curr: [bool; 8]) -> [bool; 8] {
 /// - Only preset characters are `*` and `.`
 fn to_bool(s: String) -> [bool; 8] {
     let mut bools: [bool; 8] = [false; 8];
-    let mut i = 0;
-    for c in s.chars() {
+    for (i, c) in s.chars().enumerate() {
         if c == '*' {
             bools[i] = true
         }
-        i += 1;
     }
     bools
 }

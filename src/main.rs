@@ -78,8 +78,8 @@ fn main() {
 		Some(arg) => if arg.len() == 8 { arg } else { panic!("Agument must be 8 characters long") },
 	};
 
-	let valid: bool = !start.chars().any(|c| c != '*' && c != '.');
-	if !valid {
+	let invalid: bool = start.chars().any(|c| c != '*' && c != '.');
+	if invalid {
 		panic!("Input should only contain the characters * and .");
 	}
 

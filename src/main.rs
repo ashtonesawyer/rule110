@@ -3,7 +3,7 @@
 #[test]
 fn to_array() {
     assert!([true, false, true, false, false, true, false, false] == to_bool("*.*..*.."));
-	assert!([false, true, false, true, true, false, true, true] == to_bool(".*.**.**"));
+    assert!([false, true, false, true, true, false, true, true] == to_bool(".*.**.**"));
 }
 
 #[test]
@@ -72,18 +72,24 @@ fn to_bool(s: String) -> [bool; 8] {
 }
 
 fn main() {
-	let arg = std::env::args().nth(1);
-	let start = match arg {
-		None => "*.*..*..".to_string(),
-		Some(arg) => if arg.len() == 8 { arg } else { panic!("Agument must be 8 characters long") },
-	};
+    let arg = std::env::args().nth(1);
+    let start = match arg {
+        None => "*.*..*..".to_string(),
+        Some(arg) => {
+            if arg.len() == 8 {
+                arg
+            } else {
+                panic!("Agument must be 8 characters long")
+            }
+        }
+    };
 
-	let invalid: bool = start.chars().any(|c| c != '*' && c != '.');
-	if invalid {
-		panic!("Input should only contain the characters * and .");
-	}
+    let invalid: bool = start.chars().any(|c| c != '*' && c != '.');
+    if invalid {
+        panic!("Input should only contain the characters * and .");
+    }
 
-	println!("{}", valid);
+    println!("{}", valid);
     println!("{}", start);
     let mut curr = to_bool(start);
     for _ in 0..9 {

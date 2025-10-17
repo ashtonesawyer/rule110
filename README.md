@@ -61,6 +61,8 @@ misunderstand how Rule 110 is supposed to work, I was able to get the basic
 version up and running in a little over an hour. Below are the few sticking
 points I came up against.
 
+Also kudos to clippy for telling me about `.enumerate()`, that was pretty cool.
+
 ### Rule 110 Wrap Around
 This is what I originally had for handing the wrap around:
 ```rust

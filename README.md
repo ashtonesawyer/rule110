@@ -35,7 +35,25 @@ row2 = ***.**.*
 ```
 
 ### Use
-Run this program using `cargo build --release` and `cargo run --release`. 
+To run the basic version of this program, build with `cargo build --release`
+and run it with `cargo run --release`. This will run the program with the 
+starting string found above. 
+
+Optionally, you can supply your own 8 character string to start with as a 
+command line argument. For example:
+```
+ $ cargo run --release ..*..*..
+..*..*..
+.**.**..
+******..
+*....*.*
+*...****
+*..**...
+*.***..*
+***.*.**
+..*****.
+.**...*.
+```
 
 ## Dev Notes
 This is what I originally had for handing the wrap around:
@@ -59,3 +77,8 @@ be less than 0. When running the code, it paniced because of overflow. I could
 have used the `as` keyword to try and cast it, but then I would have had to
 cast it back in order to use it in my `rule110()` function. The cleaner 
 solution was to just use if/else to initialize `j` and `k`. 
+
+Getting the right function to check that there were only valid characters in a
+command line supplied starting string was a little annoying. Google eventually
+helped me find the `any()` function, and then it was just a matter of getting
+the boolean logic correct. 

@@ -89,8 +89,8 @@ fn main() {
         panic!("Input should only contain the characters * and .");
     }
 
-    println!("{}", valid);
     println!("{}", start);
+
     let mut curr = to_bool(start);
     for _ in 0..9 {
         let next = build_next(curr);

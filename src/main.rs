@@ -15,6 +15,7 @@ fn build_example() {
 }
 
 /// Convert a boolean array to a string and print it
+/// Assumes the characters are only `*` and `.`
 fn print_row(bits: [bool; 8]) {
     let mut s: String = "".to_string();
     for bit in bits {
@@ -76,6 +77,13 @@ fn main() {
 		None => "*.*..*..".to_string(),
 		Some(arg) => if arg.len() == 8 { arg } else { panic!("Agument must be 8 characters long") },
 	};
+
+	let valid: bool = !start.chars().any(|c| c != '*' && c != '.');
+	if !valid {
+		panic!("Input should only contain the characters * and .");
+	}
+
+	println!("{}", valid);
     println!("{}", start);
     let mut curr = to_bool(start);
     for _ in 0..9 {
